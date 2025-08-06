@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Unit" load_steps=2 format=3 uid="uid://dv1m8qjxl66hd"]
+
+[ext_resource type="Script" uid="uid://crjqxnrxqnqwe" path="res://Unit/Resources/UnitResource.gd" id="1_dlbtn"]
+
+[resource]
+script = ExtResource("1_dlbtn")
+maxHealth = 100
+damage = 20
+move_speed = 10

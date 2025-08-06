@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://ceqcey567cbaa"]
+
+[ext_resource type="Script" uid="uid://b16yptdqbslgd" path="res://Unit/Scripts/UnitScript.gd" id="1_a3rga"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_liary"]
+radius = 7.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qk68r"]
+size = Vector2(29, 74)
+
+[node name="Unit" type="Sprite2D"]
+script = ExtResource("1_a3rga")
+
+[node name="BodyCollisionBox" type="Area2D" parent="."]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BodyCollisionBox"]
+shape = SubResource("CapsuleShape2D_liary")
+
+[node name="Hurt&EnemyCheckBox" type="Area2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Hurt&EnemyCheckBox"]
+position = Vector2(22.5, 0)
+scale = Vector2(1, 2.5)
+shape = SubResource("RectangleShape2D_qk68r")
+
+[node name="AttackTimer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="area_entered" from="Hurt&EnemyCheckBox" to="." method="_on_hurt_enemy_check_box_area_entered"]
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]

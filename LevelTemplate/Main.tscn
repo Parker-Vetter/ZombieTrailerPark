@@ -1,0 +1,43 @@
+[gd_scene load_steps=4 format=3 uid="uid://bbnlxrr3ajclj"]
+
+[ext_resource type="Script" uid="uid://ykqhh70itpwx" path="res://Scripts/SpawnerScript.gd" id="1_ole3u"]
+[ext_resource type="Resource" uid="uid://dv1m8qjxl66hd" path="res://Unit/Resources/Farmer.tres" id="2_fta82"]
+[ext_resource type="Resource" uid="uid://dxwxdtnko8lnv" path="res://Unit/Resources/Zombie.tres" id="3_fblkf"]
+
+[node name="Main" type="Node2D"]
+
+[node name="PlayerSpawner" type="Node2D" parent="." node_paths=PackedStringArray("playerUnitList", "enemyUnitList")]
+position = Vector2(0, 250)
+script = ExtResource("1_ole3u")
+playerUnit = ExtResource("2_fta82")
+enemyUnit = ExtResource("3_fblkf")
+playerUnitList = NodePath("../PlayerUnits")
+enemyUnitList = NodePath("../EnemyUnits")
+
+[node name="SpawnLine" type="Line2D" parent="PlayerSpawner"]
+position = Vector2(0, -9)
+points = PackedVector2Array(0, -50, 0, 69)
+
+[node name="Timer" type="Timer" parent="PlayerSpawner"]
+wait_time = 5.0
+autostart = true
+
+[node name="EnemySpawner" type="Node2D" parent="." node_paths=PackedStringArray("playerUnitList", "enemyUnitList")]
+position = Vector2(1152, 250)
+script = ExtResource("1_ole3u")
+playerUnit = ExtResource("2_fta82")
+enemyUnit = ExtResource("3_fblkf")
+playerUnitList = NodePath("../PlayerUnits")
+enemyUnitList = NodePath("../EnemyUnits")
+
+[node name="SpawnLine" type="Line2D" parent="EnemySpawner"]
+position = Vector2(0, -9)
+points = PackedVector2Array(0, -50, 0, 69)
+
+[node name="Timer" type="Timer" parent="EnemySpawner"]
+wait_time = 5.0
+autostart = true
+
+[node name="PlayerUnits" type="Node2D" parent="."]
+
+[node name="EnemyUnits" type="Node2D" parent="."]
