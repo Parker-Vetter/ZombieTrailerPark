@@ -40,4 +40,8 @@ func createUnit(unitType: Unit):
 	
 	UnitInstance.setType(unitType)
 	UnitInstance.setVariables()
-	UnitInstance.global_position = spawnLine.global_position
+	
+	var pointsArray: PackedVector2Array = spawnLine.points
+	var newYPosition = randf_range(pointsArray[0].y, pointsArray[1].y)
+	
+	UnitInstance.global_position = Vector2(spawnLine.global_position.x,spawnLine.global_position.y + newYPosition) 
