@@ -27,11 +27,17 @@ func _process(delta: float) -> void:
 		Move(delta)
 
 func Move(deltatime: float):
-	global_position.x += speed * deltatime
+	if team == Teams.Team.PLAYER:
+		global_position.x += speed * deltatime
+	else:
+		global_position.x -= speed * deltatime
 
 func Attack():
-	attacker.takeDamage(damage)
-	timer.start(.5)
+	if attacker == null:
+		seeEnemy = false
+	else:
+		attacker.takeDamage(damage)
+		timer.start(.5)
 
 func getTeam() -> Teams.Team:
 	return team
@@ -49,5 +55,3 @@ func _on_hurt_enemy_check_box_area_entered(area: Area2D) -> void:
 	if (not seeEnemy && area.get_parent().getTeam() != team):
 		seeEnemy = true
 		attacker = area.get_parent()
-	else:
-		seeEnemy = false

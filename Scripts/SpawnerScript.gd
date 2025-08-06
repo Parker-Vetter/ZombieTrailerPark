@@ -33,11 +33,11 @@ func _on_Timer_timeout() -> void:
 func createUnit(unitType: Unit):
 	var UnitInstance: Sprite2D = UnitResource.instantiate()
 	if !I_AM_PLAYER_SPAWNER:
-		UnitInstance.flip_h
+		UnitInstance.rotation_degrees = 180
 		enemyUnitList.add_child(UnitInstance)
 	else:
 		playerUnitList.add_child(UnitInstance)
 	
 	UnitInstance.setType(unitType)
 	UnitInstance.setVariables()
-	UnitInstance.global_position = spawnLine.position
+	UnitInstance.global_position = spawnLine.global_position

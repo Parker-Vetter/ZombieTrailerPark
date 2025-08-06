@@ -11,33 +11,31 @@ position = Vector2(0, 250)
 script = ExtResource("1_ole3u")
 playerUnit = ExtResource("2_fta82")
 enemyUnit = ExtResource("3_fblkf")
-playerUnitList = NodePath("../PlayerUnits")
-enemyUnitList = NodePath("../EnemyUnits")
+playerUnitList = NodePath("PlayerUnits")
+enemyUnitList = NodePath("../EnemySpawner/EnemyUnits")
 
 [node name="SpawnLine" type="Line2D" parent="PlayerSpawner"]
-position = Vector2(0, -9)
 points = PackedVector2Array(0, -50, 0, 69)
 
 [node name="Timer" type="Timer" parent="PlayerSpawner"]
 wait_time = 5.0
 autostart = true
 
+[node name="PlayerUnits" type="Node2D" parent="PlayerSpawner"]
+
 [node name="EnemySpawner" type="Node2D" parent="." node_paths=PackedStringArray("playerUnitList", "enemyUnitList")]
 position = Vector2(1152, 250)
 script = ExtResource("1_ole3u")
 playerUnit = ExtResource("2_fta82")
 enemyUnit = ExtResource("3_fblkf")
-playerUnitList = NodePath("../PlayerUnits")
-enemyUnitList = NodePath("../EnemyUnits")
+playerUnitList = NodePath("../PlayerSpawner/PlayerUnits")
+enemyUnitList = NodePath("EnemyUnits")
 
 [node name="SpawnLine" type="Line2D" parent="EnemySpawner"]
-position = Vector2(0, -9)
 points = PackedVector2Array(0, -50, 0, 69)
 
 [node name="Timer" type="Timer" parent="EnemySpawner"]
 wait_time = 5.0
 autostart = true
 
-[node name="PlayerUnits" type="Node2D" parent="."]
-
-[node name="EnemyUnits" type="Node2D" parent="."]
+[node name="EnemyUnits" type="Node2D" parent="EnemySpawner"]
